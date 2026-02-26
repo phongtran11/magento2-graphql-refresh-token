@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="custom_refresh_token" resource="default" engine="innodb" comment="Customer Refresh Tokens">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="false" identity="false"
+                comment="Customer ID"/>
+        <column xsi:type="varchar" name="token" nullable="false" length="64"
+                comment="Refresh Token Hash (SHA-256)"/>
+        <column xsi:type="varchar" name="access_token" nullable="false" length="32"
+                comment="Associated OAuth Access Token"/>
+        <column xsi:type="timestamp" name="expires_at" on_update="false" nullable="false"
+                comment="Token Expiration Timestamp"/>
+        <column xsi:type="smallint" name="revoked" unsigned="true" nullable="false" identity="false"
+                default="0" comment="Is Token Revoked"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Token Creation Timestamp"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="CUSTOM_REFRESH_TOKEN_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID"
+                    table="custom_refresh_token" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="CUSTOM_REFRESH_TOKEN_TOKEN">
+            <column name="token"/>
+        </constraint>
+        <index referenceId="CUSTOM_REFRESH_TOKEN_CUSTOMER_ID" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+        <index referenceId="CUSTOM_REFRESH_TOKEN_ACCESS_TOKEN" indexType="btree">
+            <column name="access_token"/>
+        </index>
+        <index referenceId="CUSTOM_REFRESH_TOKEN_EXPIRES_AT" indexType="btree">
+            <column name="expires_at"/>
+        </index>
+    </table>
+</schema>

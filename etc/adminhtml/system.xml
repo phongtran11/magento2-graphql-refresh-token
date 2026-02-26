@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="oauth">
+            <group id="refresh_token" translate="label" type="text" sortOrder="200" showInDefault="1"
+                   showInWebsite="0" showInStore="0">
+                <label>Refresh Token</label>
+                <field id="lifetime" translate="label comment" type="text" sortOrder="10" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Customer Refresh Token Lifetime (Days)</label>
+                    <comment>How many days a refresh token remains valid. Set to 0 for unlimited.</comment>
+                    <validate>validate-zero-or-greater validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

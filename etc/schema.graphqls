@@ -1,0 +1,13 @@
+# Copyright © Custom. All rights reserved.
+
+type CustomerToken {
+    refresh_token: String @doc(description: "A long-lived refresh token for obtaining new access tokens without re-authentication.")
+}
+
+type Mutation {
+    refreshCustomerToken(
+        refresh_token: String! @doc(description: "The refresh token to exchange for a new access + refresh token pair.")
+    ): CustomerToken
+        @resolver(class: "Custom\\RefreshToken\\Model\\Resolver\\RefreshCustomerToken")
+        @doc(description: "Exchange a valid refresh token for a new access token and rotated refresh token.")
+}
